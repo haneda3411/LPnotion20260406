@@ -219,6 +219,122 @@
     }
     .pain-card__body { font-size: .95rem; color: #444; }
 
+    /* ===== BRIDGE ===== */
+    .bridge {
+      background: var(--navy);
+      padding: 72px 0;
+      color: var(--text-light);
+    }
+    .bridge__inner { max-width: 820px; margin: 0 auto; text-align: center; }
+    .bridge__label {
+      font-size: .82rem;
+      letter-spacing: .12em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    .bridge__heading {
+      font-family: 'Noto Serif JP', serif;
+      font-size: clamp(1.3rem, 3.5vw, 1.9rem);
+      font-weight: 700;
+      line-height: 1.5;
+      margin-bottom: 2.5rem;
+    }
+    .bridge__walls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-bottom: 2.5rem;
+    }
+    .bridge-wall {
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(201,168,76,.2);
+      border-radius: var(--radius);
+      padding: 24px 20px;
+      font-size: .93rem;
+      color: rgba(250,247,242,.8);
+    }
+    .bridge-wall__icon { font-size: 1.5rem; margin-bottom: .6rem; }
+    .bridge__arrow {
+      font-size: 2rem;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+    }
+    .bridge__resolve {
+      font-family: 'Noto Serif JP', serif;
+      font-size: clamp(1.1rem, 3vw, 1.5rem);
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    /* ===== NOTION EXPLAIN ===== */
+    .notion-explain {
+      background: rgba(201,168,76,.08);
+      border: 1.5px solid rgba(201,168,76,.3);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      margin-bottom: 36px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+    .notion-explain__badge {
+      flex-shrink: 0;
+      background: var(--navy);
+      color: var(--gold);
+      font-size: .75rem;
+      font-weight: 700;
+      padding: .3em .7em;
+      border-radius: 4px;
+      margin-top: .15em;
+      letter-spacing: .05em;
+    }
+    .notion-explain__text {
+      font-size: .92rem;
+      color: #555;
+      line-height: 1.7;
+    }
+
+    /* ===== VOICE ===== */
+    .voice {
+      background: var(--cream);
+      padding: 80px 0;
+    }
+    .voice__head { text-align: center; margin-bottom: 48px; }
+    .voice__card {
+      max-width: 760px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 200px 1fr;
+    }
+    .voice__img-wrap { background: #c8cdd4; }
+    .voice__img { width: 100%; height: 100%; object-fit: cover; display: block; min-height: 240px; }
+    .voice__body { padding: 32px 28px; }
+    .voice__quote {
+      font-family: 'Noto Serif JP', serif;
+      font-size: clamp(.95rem, 2vw, 1.05rem);
+      line-height: 1.9;
+      color: #333;
+      margin-bottom: 1.25rem;
+    }
+    .voice__quote::before { content: '「'; color: var(--gold); font-size: 1.3em; }
+    .voice__quote::after  { content: '」'; color: var(--gold); font-size: 1.3em; }
+    .voice__attr {
+      font-size: .85rem;
+      color: #777;
+      border-top: 1px solid #eee;
+      padding-top: .75rem;
+    }
+    .voice__attr strong { color: var(--navy); }
+    @media (max-width: 600px) {
+      .voice__card { grid-template-columns: 1fr; }
+      .voice__img-wrap { height: 200px; }
+    }
+
     /* ===== SERVICE ===== */
     .service {
       background: var(--cream);
@@ -574,11 +690,11 @@
   <div class="container">
     <div class="hero__content">
       <h1 class="hero__catch">
-        オーナーが現場に出なくても、<br />
+        あなたが現場に出なくても、<br />
         お店が回る仕組みを作りませんか？
       </h1>
       <p class="hero__sub">
-        飲食店のレシピ・接客手順・会社ルールをNotionにまとめて、<br />
+        飲食店のレシピ・調理手順・会社ルールをネットでまとめて、<br />
         誰でも・いつでも・どの言語でも見られるマニュアルに。<br />
         口頭説明も紙のマニュアルも、もう不要です。
       </p>
@@ -608,8 +724,8 @@
       </div>
 
       <div class="pain-card">
-        <p class="pain-card__title">休日でも電話が鳴り止まない</p>
-        <p class="pain-card__body">「これってどうすればいいですか？」が止まらない。自分が動かないとお店が止まる。</p>
+        <p class="pain-card__title">自分が教えた通りにやってくれない</p>
+        <p class="pain-card__body">盛り付けが雑だったり、入れる調味料が違ったり。口頭で何度教えても、現場では別のやり方になってしまう。</p>
       </div>
 
       <div class="pain-card">
@@ -623,12 +739,45 @@
 
 
 <!-- ==============================
+     BRIDGE: でも、時間がない
+=============================== -->
+<section class="bridge">
+  <div class="container bridge__inner">
+    <p class="bridge__label">でも、こんな壁があるはずです</p>
+    <h2 class="bridge__heading">
+      マニュアルが必要なのはわかってる。<br />だけど——
+    </h2>
+    <div class="bridge__walls">
+      <div class="bridge-wall">
+        <div class="bridge-wall__icon">🎥</div>
+        動画を撮影する<br />時間がない
+      </div>
+      <div class="bridge-wall">
+        <div class="bridge-wall__icon">🌐</div>
+        ネットでわかりやすく<br />まとめる方法がわからない
+      </div>
+      <div class="bridge-wall">
+        <div class="bridge-wall__icon">⏰</div>
+        そもそもマニュアルを<br />作っている時間がない
+      </div>
+    </div>
+    <p class="bridge__arrow">↓</p>
+    <p class="bridge__resolve">その全部、私たちがやります。</p>
+  </div>
+</section>
+
+
+<!-- ==============================
      4. サービス内容
 =============================== -->
 <section class="service" id="service">
   <div class="container">
     <div class="service__head">
-      <h2 class="section-heading">飲食店のマニュアルを、Notionで丸ごと構築します</h2>
+      <div class="notion-explain">
+        <span class="notion-explain__badge">Notionとは？</span>
+        <p class="notion-explain__text">テキスト・動画・画像をひとつのページにまとめられる、無料のウェブサービスです。スマホからもPCからも、ネット環境があればどこでも見られます。アプリのインストール不要。</p>
+      </div>
+      <h2 class="section-heading">飲食店のマニュアルを、ネット上に丸ごと構築します</h2>
       <p class="section-sub">レシピから接客手順まで、動画＋テキストでスマホから見やすい形に整備。<br />撮影から構築・多言語化まで全部お任せください。</p>
     </div>
 
@@ -703,21 +852,25 @@
         <thead>
           <tr>
             <th>動画本数</th>
-            <th>単価</th>
+            <th>通常単価</th>
+            <th style="color:#fff; background:rgba(201,168,76,.35);">モニター価格<br /><span style="font-size:.8em; font-weight:400;">（50% OFF）</span></th>
           </tr>
         </thead>
         <tbody>
           <tr>
             <td>〜30本</td>
-            <td>5,000円 / 本</td>
+            <td style="text-decoration:line-through; opacity:.55;">5,000円 / 本</td>
+            <td style="color:var(--gold); font-weight:700; font-size:1.1rem;">2,500円 / 本</td>
           </tr>
           <tr>
             <td>31〜60本</td>
-            <td>4,000円 / 本</td>
+            <td style="text-decoration:line-through; opacity:.55;">4,000円 / 本</td>
+            <td style="color:var(--gold); font-weight:700; font-size:1.1rem;">2,000円 / 本</td>
           </tr>
           <tr>
             <td>61本〜</td>
-            <td>3,500円 / 本</td>
+            <td style="text-decoration:line-through; opacity:.55;">3,500円 / 本</td>
+            <td style="color:var(--gold); font-weight:700; font-size:1.1rem;">1,750円 / 本</td>
           </tr>
         </tbody>
       </table>
@@ -771,6 +924,30 @@
     </div>
 
     <p class="ai-options__note">※ AIオプションは現在モニター開発中です。詳細はお問い合わせください。</p>
+  </div>
+</section>
+
+
+<!-- ==============================
+     スタッフの声
+=============================== -->
+<section class="voice">
+  <div class="container">
+    <div class="voice__head">
+      <h2 class="section-heading">現場で使ってみた、正直な感想</h2>
+      <p class="section-sub" style="color:#666;">私が運営に携わる居酒屋「鉄火分店」で、実際にこの仕組みを導入しました。</p>
+    </div>
+    <div class="voice__card">
+      <div class="voice__img-wrap">
+        <img src="img_staff_voice.jpg" alt="スタッフの声" class="voice__img" />
+      </div>
+      <div class="voice__body">
+        <p class="voice__quote">
+          経験はあったんですが、数ヶ月ブランクがあって刺し場の内容をかなり忘れてしまっていました。研修中にメモは取ったものの、現場で教わりながらだったのでどこに何を書いたかわからない状態で。Notionでカテゴリーごとにまとめてもらってからは、通勤時間に予習・復習ができるようになって、上達のスピードが全然違いました。
+        </p>
+        <p class="voice__attr"><strong>鉄火分店</strong>　ランチ責任者</p>
+      </div>
+    </div>
   </div>
 </section>
 
